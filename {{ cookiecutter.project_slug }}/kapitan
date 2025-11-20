@@ -1,14 +1,13 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -o nounset -o pipefail -o noclobber -o errexit
 
-DIR=$(dirname ${BASH_SOURCE[0]})
-ABS_PATH=$(cd "${DIR}"; pwd)
-KAPITAN_IMAGE=kapicorp/kapitan:v{{ cookiecutter.kapitan_version }}
+DIR="$(dirname ${BASH_SOURCE[0]})"
+ABS_PATH="$(cd "${DIR}"; pwd)"
+KAPITAN_IMAGE="docker.io/kapicorp/kapitan:{{ cookiecutter.kapitan_version }}"
 
-KAPITAN_BINARY="docker run \
+exec docker run \
   --rm -i -u $(id -u):$(id -g) \
-  -w $PWD \
-  -v $ABS_PATH:$PWD:delegated \
-  $KAPITAN_IMAGE"
-
-exec ${KAPITAN_BINARY} "$@"
+  -w "${PWD}" \
+  -v "${ABS_PATH}:${PWD}:delegated" \
+  "${KAPITAN_IMAGE}" \
+  "$@"
